@@ -4,74 +4,338 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Profile - Arakiel</title>
+<link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
-  :root{
-    --bg:#f2efe7; --card:#f7f4ec; --ink:#1b1915; --soft:#6b6659;
-    --line:#d6d0c2; --accent:#b8472a;
-    --sans:"IBM Plex Sans",sans-serif;
-    --mono:"IBM Plex Mono",monospace;
+:root {
+  --bg: #f2efe7;
+  --card: #f7f4ec;
+  --ink: #1b1915;
+  --soft: #6b6659;
+  --line: #d6d0c2;
+  --accent: #b8472a;
+  --sans: "IBM Plex Sans", sans-serif;
+  --mono: "IBM Plex Mono", monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  padding: clamp(24px, 6vh, 64px) clamp(16px, 4vw, 40px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  transition: border-color .2s;
+}
+
+a:hover {
+  border-color: var(--accent);
+}
+
+.readme {
+  width: 100%;
+  max-width: 760px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  overflow: hidden;
+  transition: max-width .35s cubic-bezier(.2, .8, .2, 1), transform .35s, opacity .35s;
+}
+
+.readme.max {
+  max-width: min(1100px, 100%);
+}
+
+.readme.min {
+  transform: translateY(14px) scale(.96);
+  opacity: .35;
+}
+
+.tabbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--soft);
+  letter-spacing: .04em;
+}
+
+.tabbar .dots {
+  display: flex;
+  gap: 7px;
+  margin-right: 6px;
+  user-select: none;
+}
+
+.tabbar .dots i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--line);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .08);
+  transition: background .18s ease, transform .18s ease;
+}
+
+.tabbar .dots:hover i {
+  cursor: pointer;
+}
+
+.tabbar .dots:hover i:nth-child(1) {
+  background: #ff5f57;
+}
+
+.tabbar .dots:hover i:nth-child(2) {
+  background: #febc2e;
+}
+
+.tabbar .dots:hover i:nth-child(3) {
+  background: #28c840;
+}
+
+.tabbar .dots i::before {
+  font: 600 9px/1 var(--mono);
+  color: rgba(0, 0, 0, .5);
+  opacity: 0;
+  transition: opacity .15s ease;
+  pointer-events: none;
+}
+
+.tabbar .dots i:nth-child(1)::before {
+  content: "\00D7";
+}
+
+.tabbar .dots i:nth-child(2)::before {
+  content: "\2013";
+}
+
+.tabbar .dots i:nth-child(3)::before {
+  content: "\002B";
+}
+
+.tabbar .dots:hover i::before {
+  opacity: 1;
+}
+
+.tabbar .dots i:hover {
+  transform: scale(1.15);
+}
+
+.tabbar .dots i:active {
+  transform: scale(.95);
+}
+
+.tabbar .name {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.tabbar .updated {
+  margin-left: auto;
+  color: var(--soft);
+}
+
+.body {
+  padding: clamp(28px, 5vw, 48px) clamp(24px, 5vw, 52px);
+}
+
+.head {
+  display: flex;
+  gap: clamp(18px, 3vw, 28px);
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  flex: none;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  object-fit: cover;
+}
+
+.who {
+  min-width: 0;
+  flex: 1;
+}
+
+.who h1 {
+  font-size: clamp(20px, 2.6vw, 24px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+
+.who .handle {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--soft);
+  margin-top: 2px;
+}
+
+.who .bio {
+  margin-top: 10px;
+  color: var(--ink);
+  max-width: 40em;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+.meta span::before {
+  content: "·";
+  margin-right: 18px;
+  color: var(--line);
+}
+
+.meta span:first-child::before {
+  content: none;
+}
+
+.meta b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3f8f4f;
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  margin: clamp(32px, 5vw, 44px) 0 14px;
+}
+
+h2::before {
+  content: "##";
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+p {
+  max-width: 60em;
+  color: var(--soft);
+}
+
+p strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+ul {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+li {
+  display: flex;
+  gap: 10px;
+  color: var(--soft);
+}
+
+li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--accent);
+  flex: none;
+  margin-top: 11px;
+}
+
+li b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px clamp(24px, 4vw, 48px);
+}
+
+@media (max-width: 620px) {
+  .cols {
+    grid-template-columns: 1fr;
   }
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{
-    background:var(--bg);color:var(--ink);
-    font-family:var(--sans);font-size:15px;line-height:1.75;
-    -webkit-font-smoothing:antialiased;
-    min-height:100vh;padding:clamp(24px,6vh,64px) clamp(16px,4vw,40px);
-    display:flex;justify-content:center;align-items:flex-start;
-  }
-  ::selection{background:var(--ink);color:var(--bg)}
-  a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent);transition:border-color .2s}
-  a:hover{border-color:var(--accent)}
+}
 
-  .readme{width:100%;max-width:760px;border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden}
-
-  .tabbar{display:flex;align-items:center;gap:10px;padding:10px 20px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--soft);letter-spacing:.04em}
-  .tabbar .dots{display:flex;gap:5px;margin-right:6px}
-  .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
-  .tabbar .name{color:var(--ink);font-weight:500}
-  .tabbar .updated{margin-left:auto;color:var(--soft)}
-
-  .body{padding:clamp(28px,5vw,48px) clamp(24px,5vw,52px)}
-
-  .head{display:flex;gap:clamp(18px,3vw,28px);align-items:flex-start;flex-wrap:wrap}
-  .avatar{
-    width:96px;height:96px;border-radius:50%;flex:none;
-    border:1px solid var(--line);background:var(--bg);
-    object-fit:cover;
-  }
-  .who{min-width:0;flex:1}
-  .who h1{font-size:clamp(20px,2.6vw,24px);font-weight:600;line-height:1.3;letter-spacing:-.01em}
-  .who .handle{font-family:var(--mono);font-size:13px;color:var(--soft);margin-top:2px}
-  .who .bio{margin-top:10px;color:var(--ink);max-width:40em}
-  .meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:12.5px;color:var(--soft)}
-  .meta span::before{content:"·";margin-right:18px;color:var(--line)}
-  .meta span:first-child::before{content:none}
-  .meta b{font-weight:500;color:var(--ink)}
-  .status{display:inline-flex;align-items:center;gap:6px}
-  .status i{width:7px;height:7px;border-radius:50%;background:#3f8f4f}
-
-  h2{
-    display:flex;align-items:center;gap:10px;
-    font-size:16px;font-weight:600;letter-spacing:-.01em;
-    margin:clamp(32px,5vw,44px) 0 14px;
-  }
-  h2::before{content:"##";font-family:var(--mono);font-weight:500;font-size:13px;color:var(--soft)}
-  h2::after{content:"";flex:1;height:1px;background:var(--line)}
-  p{max-width:60em;color:var(--soft)}
-  p strong{color:var(--ink);font-weight:500}
-
-  ul{list-style:none;display:grid;gap:6px;margin-top:4px}
-  li{display:flex;gap:10px;color:var(--soft)}
-  li::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--accent);flex:none;margin-top:11px}
-  li b{color:var(--ink);font-weight:500}
-
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px clamp(24px,4vw,48px)}
-  @media (max-width:620px){.cols{grid-template-columns:1fr}}
-
-  .foot{margin-top:clamp(36px,5vw,48px);padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;letter-spacing:.04em}
+.foot {
+  margin-top: clamp(36px, 5vw, 48px);
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--soft);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  letter-spacing: .04em;
+}
 </style>
 </head>
 <body>
@@ -84,9 +348,8 @@
   </div>
 
   <div class="body">
-    <!-- Header -->
     <header class="head">
-      <img class="avatar" src="https://avatars.githubusercontent.com/u/328205181?v=4" alt="Avatar" />
+      <img class="avatar" src="./images/avatar.jpg" alt="Avatar" />
       <div class="who">
         <h1>Arakiel</h1>
         <div class="handle">@FromtheArakiel</div>
@@ -99,12 +362,19 @@
       </div>
     </header>
 
-    <!-- ## About -->
     <h2>About</h2>
-    <p>&nbsp;&nbsp;&nbsp;&nbsp;A Minecraft mod developer. I write some Golang programs. This interface was originally intended for registering a Maven namespace, but I no longer wish to register one.</p>
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;A Minecraft mod developer. I also...write some Golang programs. This interface was originally intended for registering a Maven namespace, but I no longer wish to register one.</p>
     <p>&nbsp;&nbsp;&nbsp;&nbsp;If you're reading the following text, I should remind you not to waste your time.</p>
+    <br>
+    <img src="./images/sup_meme.webp" alt="meme" style="display: block; margin: 0 auto; width: 200px; height: auto; border-radius: 16px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);">
+    <br>
+    <p style="text-align: center;">What Can I say?</p>
+    <br>
+    <p style="text-align: center;"><em>If you intend to stop staying up late and eating midnight snacks for the sake of your health,</em></p>
+    <p style="text-align: center;"><em>I can only express my deepest sympathy,</em></p>
+    <p style="text-align: center;"><em>for the rather dull existence you're about to embrace.</em></p>
 
-    <!-- ## Currently -->
+
     <h2>Currently</h2>
     <ul>
       <li><a href="https://github.com/FromtheArakiel/Curios-Fabric">Curios Fabric</a> — What I am writing</li>
@@ -112,7 +382,6 @@
       <li><b>GoTo</b> — 'Considered Harmful'</li>
     </ul>
 
-    <!-- ## Recently -->
     <h2>Recently</h2>
     <p><span>&nbsp;&nbsp;&nbsp;&nbsp;Next, I'm going to say a long passage of nonsense that will waste your time and is completely meaningless. Please brace yourself.</span></p>
     <br>
@@ -126,8 +395,9 @@
         <li><b>Shooting</b> PHOTOS</li>
       </ul>
     </div>
+    <br>
+    <p><span>&nbsp;&nbsp;&nbsp;&nbsp;No more jokes, but I really don't have anything worth saying here XD.</span></p>
 
-    <!-- ## Contact -->
     <h2>Contact</h2>
     <p><span>You can find me on GitHub. As for email? I usually only check it once every few days.</span></p>
 
@@ -137,6 +407,39 @@
     </footer>
   </div>
 </article>
+
+<script>
+const card = document.querySelector('.readme');
+const [red, yellow, green] = document.querySelectorAll('.tabbar .dots i');
+
+let state = 'normal';
+
+const setState = (next) => {
+  state = next;
+  card.classList.toggle('min', next === 'min');
+  card.classList.toggle('max', next === 'max');
+};
+
+red.addEventListener('click', () => {
+  card.animate(
+    [
+      { translate: '0 0' },
+      { translate: '-6px 0' },
+      { translate: '6px 0' },
+      { translate: '0 0' }
+    ],
+    { duration: 260, easing: 'ease-in-out' }
+  );
+});
+
+yellow.addEventListener('click', () => {
+  setState(state === 'normal' ? 'min' : 'normal');
+});
+
+green.addEventListener('click', () => {
+  setState(state === 'normal' ? 'max' : 'normal');
+});
+</script>
 
 </body>
 </html>
