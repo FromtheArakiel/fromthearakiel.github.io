@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Profile - Arakiel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f2efe7; --card:#f7f4ec; --ink:#1b1915; --soft:#6b6659;
+    --line:#d6d0c2; --accent:#b8472a;
+    --sans:"IBM Plex Sans",sans-serif;
+    --mono:"IBM Plex Mono",monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-size:15px;line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;padding:clamp(24px,6vh,64px) clamp(16px,4vw,40px);
+    display:flex;justify-content:center;align-items:flex-start;
+  }
+  ::selection{background:var(--ink);color:var(--bg)}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent);transition:border-color .2s}
+  a:hover{border-color:var(--accent)}
+
+  .readme{width:100%;max-width:760px;border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden}
+
+  .tabbar{display:flex;align-items:center;gap:10px;padding:10px 20px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--soft);letter-spacing:.04em}
+  .tabbar .dots{display:flex;gap:5px;margin-right:6px}
+  .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+  .tabbar .name{color:var(--ink);font-weight:500}
+  .tabbar .updated{margin-left:auto;color:var(--soft)}
+
+  .body{padding:clamp(28px,5vw,48px) clamp(24px,5vw,52px)}
+
+  .head{display:flex;gap:clamp(18px,3vw,28px);align-items:flex-start;flex-wrap:wrap}
+  .avatar{
+    width:96px;height:96px;border-radius:50%;flex:none;
+    border:1px solid var(--line);background:var(--bg);
+    object-fit:cover;
+  }
+  .who{min-width:0;flex:1}
+  .who h1{font-size:clamp(20px,2.6vw,24px);font-weight:600;line-height:1.3;letter-spacing:-.01em}
+  .who .handle{font-family:var(--mono);font-size:13px;color:var(--soft);margin-top:2px}
+  .who .bio{margin-top:10px;color:var(--ink);max-width:40em}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:12.5px;color:var(--soft)}
+  .meta span::before{content:"·";margin-right:18px;color:var(--line)}
+  .meta span:first-child::before{content:none}
+  .meta b{font-weight:500;color:var(--ink)}
+  .status{display:inline-flex;align-items:center;gap:6px}
+  .status i{width:7px;height:7px;border-radius:50%;background:#3f8f4f}
+
+  h2{
+    display:flex;align-items:center;gap:10px;
+    font-size:16px;font-weight:600;letter-spacing:-.01em;
+    margin:clamp(32px,5vw,44px) 0 14px;
+  }
+  h2::before{content:"##";font-family:var(--mono);font-weight:500;font-size:13px;color:var(--soft)}
+  h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  p{max-width:60em;color:var(--soft)}
+  p strong{color:var(--ink);font-weight:500}
+
+  ul{list-style:none;display:grid;gap:6px;margin-top:4px}
+  li{display:flex;gap:10px;color:var(--soft)}
+  li::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--accent);flex:none;margin-top:11px}
+  li b{color:var(--ink);font-weight:500}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px clamp(24px,4vw,48px)}
+  @media (max-width:620px){.cols{grid-template-columns:1fr}}
+
+  .foot{margin-top:clamp(36px,5vw,48px);padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;letter-spacing:.04em}
+</style>
+</head>
+<body>
+
+<article class="readme">
+  <div class="tabbar">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span class="name">README.md</span>
+    <span class="updated">Last updated: Dec 23, 2026</span>
+  </div>
+
+  <div class="body">
+    <!-- Header -->
+    <header class="head">
+      <img class="avatar" src="https://avatars.githubusercontent.com/u/328205181?v=4" alt="Avatar" />
+      <div class="who">
+        <h1>Arakiel</h1>
+        <div class="handle">@FromtheArakiel</div>
+        <p class="bio">Arakiel, AKA FromtheArakiel, Ardaru, arakiel, arakiel_, aku is all me.</p>
+        <div class="meta">
+          <span><a href="https://modrinth.com/user/Ardaru" target="_blank" rel="noopener">Modrinth</a></span>
+          <span><a href="https://www.curseforge.com/members/ardaru/projects" target="_blank" rel="noopener">CurseForge</a></span>
+          <span><a href="https://github.com/FromtheArakiel" target="_blank" rel="noopener">GitHub</a></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ## About -->
+    <h2>About</h2>
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;A Minecraft mod developer. I write some Golang programs. This interface was originally intended for registering a Maven namespace, but I no longer wish to register one.</p>
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;If you're reading the following text, I should remind you not to waste your time.</p>
+
+    <!-- ## Currently -->
+    <h2>Currently</h2>
+    <ul>
+      <li><a href="https://github.com/FromtheArakiel/Curios-Fabric">Curios Fabric</a> — What I am writing</li>
+      <li><b>Rust</b> — Learning, slowly</li>
+      <li><b>GoTo</b> — 'Considered Harmful'</li>
+    </ul>
+
+    <!-- ## Recently -->
+    <h2>Recently</h2>
+    <p><span>&nbsp;&nbsp;&nbsp;&nbsp;Next, I'm going to say a long passage of nonsense that will waste your time and is completely meaningless. Please brace yourself.</span></p>
+    <br>
+    <div class="cols">
+      <ul>
+        <li><b>Reading</b> BOOK</li>
+        <li><b>Listening</b> MUSIC</li>
+      </ul>
+      <ul>
+        <li><b>Collecting</b> COINS</li>
+        <li><b>Shooting</b> PHOTOS</li>
+      </ul>
+    </div>
+
+    <!-- ## Contact -->
+    <h2>Contact</h2>
+    <p><span>You can find me on GitHub. As for email? I usually only check it once every few days.</span></p>
+
+    <footer class="foot">
+      <span>© 2026 FromtheArakiel</span>
+      <span><a href="https://longdogechallenge.com/">Nothing</a></span>
+    </footer>
+  </div>
+</article>
+
+</body>
+</html>
